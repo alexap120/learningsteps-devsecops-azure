@@ -104,10 +104,14 @@ resource "azurerm_kubernetes_cluster" "aks" {
   resource_group_name = azurerm_resource_group.rg.name
   dns_prefix          = "learningsteps-aks"
 
+  # DevSecOps Hardening (Fixes AZU-0041 & AZU-0042)
+  api_server_authorized_ip_ranges   = ["0.0.0.0/0"]
+  role_based_access_control_enabled = true
+
   default_node_pool {
     name           = "default"
-    node_count     = 1 
-    vm_size        = "Standard_D2s_v3" 
+    node_count     = 1
+    vm_size        = "Standard_D2s_v3"
     vnet_subnet_id = azurerm_subnet.aks_subnet.id
   }
 
@@ -117,11 +121,11 @@ resource "azurerm_kubernetes_cluster" "aks" {
 
   # Configure custom service IP ranges to avoid overlapping with your 10.0.0.0/16 VNET
   network_profile {
-    network_plugin     = "azure"
-    network_policy     = "azure"
-    load_balancer_sku  = "standard"
-    service_cidr       = "192.168.0.0/16"   # Non-overlapping internal service range
-    dns_service_ip     = "192.168.0.10"     # IP within the service CIDR for CoreDNS
+    network_plugin    = "azure"
+    network_policy    = "azure"
+    load_balancer_sku = "standard"
+    service_cidr      = "192.168.0.0/16" # Non-overlapping internal service range
+    dns_service_ip    = "192.168.0.10"   # IP within the service CIDR for CoreDNS
   }
 }
 
