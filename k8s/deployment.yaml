@@ -14,7 +14,6 @@ spec:
       labels:
         app: learningsteps-api
     spec:
-      # Pod-level security context
       securityContext:
         runAsNonRoot: true
         runAsUser: 10001
@@ -24,7 +23,6 @@ spec:
       - name: api
         image: acrlearningstepsalex13.azurecr.io/learningsteps-api:latest
         imagePullPolicy: Always
-        # Container-level security context
         securityContext:
           allowPrivilegeEscalation: false
           readOnlyRootFilesystem: true
@@ -33,6 +31,14 @@ spec:
             - ALL
         ports:
         - containerPort: 8000
+        # Resource allocations required for HPA calculations
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
         env:
         - name: DATABASE_URL
           valueFrom:
