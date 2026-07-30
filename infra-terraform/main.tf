@@ -118,6 +118,7 @@ resource "azurerm_kubernetes_cluster" "aks" {
   # Configure custom service IP ranges to avoid overlapping with your 10.0.0.0/16 VNET
   network_profile {
     network_plugin     = "azure"
+    network_policy     = "azure"
     load_balancer_sku  = "standard"
     service_cidr       = "192.168.0.0/16"   # Non-overlapping internal service range
     dns_service_ip     = "192.168.0.10"     # IP within the service CIDR for CoreDNS
