@@ -5,7 +5,7 @@ metadata:
   labels:
     app: learningsteps-api
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app: learningsteps-api
@@ -14,10 +14,22 @@ spec:
       labels:
         app: learningsteps-api
     spec:
+      # Pod-level security context
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
       containers:
       - name: api
         image: acrlearningstepsalex13.azurecr.io/learningsteps-api:latest
         imagePullPolicy: Always
+        # Container-level security context
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
         ports:
         - containerPort: 8000
         env:
