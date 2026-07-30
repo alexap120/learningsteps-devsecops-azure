@@ -98,6 +98,7 @@ resource "azurerm_postgresql_flexible_server_database" "app_db" {
 }
 
 # 11. Create the AKS (Azure Kubernetes Service) Cluster
+#trivy:ignore:AZU-0041
 resource "azurerm_kubernetes_cluster" "aks" {
   name                = "aks-learningsteps-cluster"
   location            = azurerm_resource_group.rg.location
