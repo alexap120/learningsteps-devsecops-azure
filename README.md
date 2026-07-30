@@ -77,6 +77,7 @@ The API cluster is configured with a Horizontal Pod Autoscaler (`k8s/hpa.yaml`) 
 
 ## 📂 Repository Structure
 
+​```
 .
 ├── .github/workflows/
 │   └── devsecops-pipeline.yml   # CI/CD automation & Trivy security scans
@@ -92,6 +93,7 @@ The API cluster is configured with a Horizontal Pod Autoscaler (`k8s/hpa.yaml`) 
 ├── app/                         # FastAPI application source code
 ├── Dockerfile                   # Container definition
 └── README.md                    # Technical documentation
+​```
 
 
 ## 🚀 Deployment Instructions
