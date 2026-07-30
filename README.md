@@ -79,19 +79,19 @@ The API cluster is configured with a Horizontal Pod Autoscaler (`k8s/hpa.yaml`) 
 
 .
 ├── .github/workflows/
-│ └── devsecops-pipeline.yml # CI/CD automation & Trivy security scans
-├── infra-terraform/ # Infrastructure as Code resources
-│ ├── main.tf # VNET, Subnets, AKS, ACR, and PostgreSQL
-│ ├── variables.tf # Variable declarations
-│ └── outputs.tf # Terraform infrastructure outputs
-├── k8s/ # Kubernetes manifests
-│ ├── deployment.yaml # Pod specification & security context
-│ ├── service.yaml # Azure LoadBalancer configuration
-│ ├── secret.yaml # Database connection string secrets
-│ └── hpa.yaml # Horizontal Pod Autoscaler config
-├── app/ # FastAPI application source code
-├── Dockerfile # Container definition
-└── README.md # Technical documentation
+│   └── devsecops-pipeline.yml   # CI/CD automation & Trivy security scans
+├── infra-terraform/             # Infrastructure as Code resources
+│   ├── main.tf                  # VNET, Subnets, AKS, ACR, and PostgreSQL
+│   ├── variables.tf             # Variable declarations
+│   └── outputs.tf               # Terraform infrastructure outputs
+├── k8s/                         # Kubernetes manifests
+│   ├── deployment.yaml          # Pod specification & security context
+│   ├── service.yaml             # Azure LoadBalancer configuration
+│   ├── secret.yaml              # Database connection string secrets
+│   └── hpa.yaml                 # Horizontal Pod Autoscaler config
+├── app/                         # FastAPI application source code
+├── Dockerfile                   # Container definition
+└── README.md                    # Technical documentation
 
 
 ## 🚀 Deployment Instructions
