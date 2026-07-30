@@ -77,8 +77,7 @@ The API cluster is configured with a Horizontal Pod Autoscaler (`k8s/hpa.yaml`) 
 
 ## 📂 Repository Structure
 
-​```
-.
+​```bash
 ├── .github/workflows/
 │   └── devsecops-pipeline.yml   # CI/CD automation & Trivy security scans
 ├── infra-terraform/             # Infrastructure as Code resources
